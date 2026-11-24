@@ -7,6 +7,7 @@ import { toCardProduct } from "@/lib/products/card";
 import type { StoreProduct } from "@/lib/products/normalize";
 import { Button } from "@/ui/primitives/button";
 import { ProductCard } from "@/ui/product-card";
+import { ProductGridSkeleton } from "@/ui/skeletons";
 
 export function FeaturedProducts({ initialProducts }: { initialProducts?: StoreProduct[] }) {
   const hasInitial = Boolean(initialProducts?.length);
@@ -34,11 +35,7 @@ export function FeaturedProducts({ initialProducts }: { initialProducts?: StoreP
 
   if (loading) {
     return (
-      <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
-        {Array.from({ length: 4 }).map((_, i) => (
-          <div key={i} className="aspect-[4/5] animate-pulse rounded-2xl bg-muted" />
-        ))}
-      </div>
+      <ProductGridSkeleton count={4} />
     );
   }
 

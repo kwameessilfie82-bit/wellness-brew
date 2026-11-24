@@ -3,6 +3,7 @@
 import { ProductCard } from "@/ui/product-card"
 import { toCardProduct } from "@/lib/products/card"
 import { Loader2 } from "lucide-react"
+import { ProductGridSkeleton } from "@/ui/skeletons"
 import { useState, useEffect, useCallback, useRef } from "react"
 import { useSearchParams, useRouter } from "next/navigation"
 import type { StoreProduct } from "@/lib/products/normalize"
@@ -217,12 +218,7 @@ export function ShopClient({ initial }: { initial: ShopInitialData }) {
           </div>
 
           {loading ? (
-            <div className="text-center py-12" role="status">
-              <p className="inline-flex items-center gap-2 text-muted-foreground">
-                <Loader2 className="h-4 w-4 animate-spin" aria-hidden />
-                Loading products...
-              </p>
-            </div>
+            <ProductGridSkeleton count={8} />
           ) : (
             <>
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">

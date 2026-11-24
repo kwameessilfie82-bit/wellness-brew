@@ -5,6 +5,7 @@ import { Card, CardContent } from "@/ui/primitives/card"
 import { Button } from "@/ui/primitives/button"
 import { Badge } from "@/ui/primitives/badge"
 import { Input } from "@/ui/primitives/input"
+import { Skeleton } from "@/ui/primitives/skeleton"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/ui/primitives/select"
 import { Search, X } from "lucide-react"
 import Image from "next/image"
@@ -129,11 +130,11 @@ export function ProductCatalog({
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {Array.from({ length: 6 }).map((_, i) => (
             <Card key={i} className="overflow-hidden">
-              <div className="aspect-square animate-pulse bg-muted" />
+              <Skeleton className="aspect-square rounded-none" />
               <CardContent className="p-4 space-y-3">
-                <div className="h-5 w-2/3 animate-pulse rounded bg-muted" />
-                <div className="h-4 w-1/2 animate-pulse rounded bg-muted" />
-                <div className="h-9 w-full animate-pulse rounded bg-muted" />
+                <Skeleton className="h-5 w-2/3" />
+                <Skeleton className="h-4 w-1/2" />
+                <Skeleton className="h-9 w-full" />
               </CardContent>
             </Card>
           ))}
