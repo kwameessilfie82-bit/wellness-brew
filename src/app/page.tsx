@@ -114,7 +114,7 @@ export default async function HomePage() {
                     asChild
                     size="lg"
                     className={cn(
-                      "h-12 rounded-full px-4 text-sm sm:px-8 sm:text-base",
+                      "h-12 rounded-full px-4 text-sm font-semibold shadow-lg shadow-primary/25 transition-all hover:-translate-y-0.5 hover:shadow-xl hover:shadow-primary/30 sm:px-8 sm:text-base",
                       !(content.secondaryCtaLabel && content.secondaryCtaHref) && "col-span-2",
                     )}
                   >

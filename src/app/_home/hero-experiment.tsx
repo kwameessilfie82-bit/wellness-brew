@@ -56,7 +56,16 @@ export function HeroHeadline({ a, className, highlightClassName }: { a: Copy; cl
   );
 }
 
-export function HeroPrimaryCta({ href, label }: { href: string; label: string }) {
+/**
+ * Rendered inside `<Button asChild>`, so it must forward the Slot's props
+ * (className, data-slot, ref…) to the Link — otherwise the button styling is lost.
+ */
+export function HeroPrimaryCta({
+  href,
+  label,
+  onClick,
+  ...rest
+}: { href: string; label: string } & Omit<React.ComponentProps<typeof Link>, "href" | "children">) {
   const { experiments } = useSiteSettings();
   const enabled = experiments.hero.enabled;
   const [variant, setVariant] = useState<"A" | "B">("A");
@@ -71,7 +80,14 @@ export function HeroPrimaryCta({ href, label }: { href: string; label: string })
   }, [enabled]);
   const text = enabled && variant === "B" && experiments.hero.primaryCtaLabel ? experiments.hero.primaryCtaLabel : label;
   return (
-    <Link href={href} onClick={() => enabled && track("hero_cta", { variant })}>
+    <Link
+      {...rest}
+      href={href}
+      onClick={(e) => {
+        onClick?.(e);
+        if (enabled) track("hero_cta", { variant });
+      }}
+    >
       {text}
     </Link>
   );

@@ -21,6 +21,7 @@ import { Input } from "@/ui/primitives/input";
 import { Label } from "@/ui/primitives/label";
 
 import { placeOrder } from "./actions";
+import { OrderFormSkeleton } from "./order-form-skeleton";
 import { PromoField, type AppliedPromo } from "./promo-field";
 
 export type OrderFormConfig = {
@@ -107,11 +108,13 @@ export function OrderForm({ config }: { config: OrderFormConfig }) {
   const tooLarge = ordering.maxOrderTotal > 0 && totalPrice > ordering.maxOrderTotal;
 
   // ── Gates ──────────────────────────────────────────────────────────────
-  if (!isHydrated || redirecting) {
+  if (!isHydrated) return <OrderFormSkeleton />;
+
+  if (redirecting) {
     return (
       <div className="container mx-auto flex items-center justify-center gap-2 px-4 py-24 text-muted-foreground">
         <Loader2 className="h-5 w-5 animate-spin" />
-        {redirecting ? "Opening WhatsApp…" : "Loading your cart…"}
+        Opening WhatsApp…
       </div>
     );
   }
